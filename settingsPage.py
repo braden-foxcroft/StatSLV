@@ -15,11 +15,12 @@ def argsToSettings(args):
     sets = SettingsState()
     sets.percentage = args.p or args.P != None
     sets.decimal = args.d or args.D != None
-    sets.fraction = args.f or args.F != None or args.b or args.B != None
+    sets.fraction = args.f or args.F != None
+    sets.bfraction = args.b or args.B != None
     sets.percentage_decimals = args.P
     sets.decimal_decimals = args.D
     if args.F != None:   sets.fraction_max_denominator = args.F
-    elif args.B != None: sets.fraction_max_denominator = args.B
+    if args.B != None: sets.bfraction_max_denominator = args.B
     sets.no_warnings = args.silent
     sets.display_ints = args.intAllowed
 
@@ -78,6 +79,11 @@ def settingsToArgs(sets,manualRun=False):
             args.f = True
         else:
             args.F = sets.fraction_max_denominator
+    if sets.bfraction:
+        if sets.bfraction_max_denominator == None:
+            args.b = True
+        else:
+            args.B = sets.bfraction_max_denominator
     
     
 
@@ -140,6 +146,8 @@ class SettingsState:
     decimal_decimals: int | None = None
     fraction: bool = False
     fraction_max_denominator: int | None = None
+    bfraction: bool = False
+    bfraction_max_denominator: int | None = None
     no_warnings: bool = False
     display_ints: bool = False
 
@@ -244,7 +252,7 @@ class Settings:
         self.fraction,self.fraction_label = self._switch(
             'Fraction',
             False,
-            tooltip="Show the odds of a 'pass' in fraction form\nEx: 1/4\nIf all options are disabled, this one is the default."
+            tooltip="Show the odds of a 'pass' in fraction form\nEx: 1/4"
         )
 
         (
@@ -252,6 +260,21 @@ class Settings:
             self.fraction_max_denominator_row,
         ) = self._integer(
             'Max denominator size',
+            None,
+            tooltip="How big should the denominator of the fraction be allowed to be?\nIf you set it to '10', then it will properly show fractions like 1/5 or 1/7,\nbut numbers like 2/11 will be rounded to 1/6 instead."
+        )
+
+        self.bfraction,self.bfraction_label = self._switch(
+            'Multi-line fraction',
+            False,
+            tooltip="Show the odds of a 'pass' in fraction form\nEx:\n 1\n---\n 4"
+        )
+
+        (
+            self.bfraction_max_denominator,
+            self.bfraction_max_denominator_row,
+        ) = self._integer(
+            'Max denominator size (multi-line fraction)',
             None,
             tooltip="How big should the denominator of the fraction be allowed to be?\nIf you set it to '10', then it will properly show fractions like 1/5 or 1/7,\nbut numbers like 2/11 will be rounded to 1/6 instead."
         )
@@ -482,6 +505,8 @@ class Settings:
             decimal_decimals=toIntOrNone(self.decimal_decimals.value),
             fraction=self.fraction.value,
             fraction_max_denominator=toIntOrNone(self.fraction_max_denominator.value),
+            bfraction=self.bfraction.value,
+            bfraction_max_denominator=toIntOrNone(self.bfraction_max_denominator.value),
             no_warnings=self.no_warnings.value,
             display_ints=self.display_ints.value,
 
@@ -518,6 +543,8 @@ class Settings:
             self.decimal_decimals.value = state.decimal_decimals
             self.fraction.value = state.fraction
             self.fraction_max_denominator.value = state.fraction_max_denominator
+            self.bfraction.value = state.bfraction
+            self.bfraction_max_denominator.value = state.bfraction_max_denominator
             self.no_warnings.value = state.no_warnings
             self.display_ints.value = state.display_ints
 
@@ -562,6 +589,10 @@ class Settings:
 
         self.fraction_max_denominator_row.set_visibility(
             self.fraction.value
+        )
+
+        self.bfraction_max_denominator_row.set_visibility(
+            self.bfraction.value
         )
 
     # ----------------------------------------------------------------

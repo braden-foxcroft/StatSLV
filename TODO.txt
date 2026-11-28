@@ -8,5 +8,4 @@
 		- Errors may need to provide location in numerical form.
 	- data validation and safety for timeout times.
 	- Make it possible to print on the web version.
-	- Allow beautiful fractions on the web version.
 

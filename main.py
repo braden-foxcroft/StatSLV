@@ -664,13 +664,13 @@ def floatOrInt(res):
     return float(res)
 
 def padEven(a,b):
-    """Adds a '0' at the start of the shorter string if the strings' oddness/evenness doesn't match.
+    """Adds a ' ' at the start of the shorter string if the strings' oddness/evenness doesn't match.
     Returns both strings."""
     if len(a) % 2 == len(b) % 2:
         return a,b
     if len(a) > len(b):
-        a,"0"+b
-    return "0"+a,b
+        a," "+b
+    return " "+a,b
 
 def makeNiceFrac(res):
     """Print a Fraction as a multi-line fraction."""
@@ -680,7 +680,7 @@ def makeNiceFrac(res):
     den = str(den)
     num,den = padEven(num,den)
     maxLen = max(len(num),len(den))
-    return "\n" + col_int(num.center(maxLen+4)) +"\n" + "─"*(maxLen+4) + "\n" + col_int(den.center(maxLen+4))
+    return col_int(num.center(maxLen+4)) +"\n" + "─"*(maxLen+4) + "\n" + col_int(den.center(maxLen+4))
     
     
 def makeAgg(res,args):
@@ -700,10 +700,10 @@ def makeAgg(res,args):
         resStr = lineAppend(resStr,f"({sfc}) {str(key)}")
     return resStr
 
-def lineAppend(st,line):
-    """Takes a str and another str, and appends them, using a linebreak if the first str was non-empty."""
+def lineAppend(st,line,join="\n"):
+    """Takes a str and another str, and appends them, using a linebreak if the first str was non-empty. Takes an optional third param for what to join them with, if needed"""
     if st == "": return line
-    return st + "\n" + line
+    return st + join + line
 
 def makeResult(res,args):
     """Makes a str representation of the result (Fraction object) using the global 'args' variable to format it correctly.
@@ -728,9 +728,9 @@ def makeResult(res,args):
     if args.F != None:
         resStr = lineAppend(resStr,strFrac(res.limit_denominator(args.F),args))
     if args.b:
-        resStr = lineAppend(resStr,makeNiceFrac(res))
+        resStr = lineAppend(resStr,makeNiceFrac(res),"\n\n")
     if args.B != None:
-        resStr = lineAppend(resStr,makeNiceFrac(res.limit_denominator(args.B)))
+        resStr = lineAppend(resStr,makeNiceFrac(res.limit_denominator(args.B)),"\n\n")
     return resStr
 
 
