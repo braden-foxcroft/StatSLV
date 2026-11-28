@@ -89,10 +89,40 @@ const keywords = new Set([
 // ---------------------------------------------------------
 
 const language = StreamLanguage.define({
-    token(stream) {
+    startState() {
+        return {
+            inComment: false
+        };
+    },
+
+
+    token(stream, state) {
+
 
         if (stream.eatSpace())
             return null;
+
+        if (state.inComment) {
+            if (stream.match("*/")) {
+                state.inComment = false;
+                return "comment";
+            }
+
+            stream.next();
+            return "comment";
+        }
+
+        // Start multiline comment
+        if (stream.match("/*")) {
+            state.inComment = true;
+            return "comment";
+        }
+
+        // Single-line comment
+        if (stream.match("#")) {
+            stream.skipToEnd();
+            return "comment";
+        }
 
         // Words
         if (stream.match(/^[A-Za-z~][A-Za-z0-9_~]*/)) {
@@ -143,6 +173,10 @@ const highlightStyle = HighlightStyle.define([
     {
         tag: tags.operator,
         color: "#aa00aa"
+    },
+    {
+        tag: tags.comment,
+        color: "#6A9955"
     }
 ]);
 

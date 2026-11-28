@@ -49,7 +49,6 @@ def argsToSettings(args):
         sets.automark = 'normal'
     else:
         sets.automark = 'auto'
-    print(sets.automark)
 
     sets.no_discards = args.DebugNoDiscards
     sets.graph = True # Make a graph automatically
