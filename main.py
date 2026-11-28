@@ -215,10 +215,12 @@ def runCommand(args,ast,varLookup,data,conts,autoMark,timeout):
         if autoMark == 1:
             # The label is "varname:\nvalue"
             labelLambda = lambda con,odds : ast[0].val.raw + ":\n" + str(doEval(ast[0],con,odds,True))
-        else: # autoMark == 2
+        elif autoMark == 2:
             # The label is the value of the result of the previous line.
             # for 'select', 'input', and '=', ast[0] is the var name.
             labelLambda = lambda con,odds : str(doEval(ast[0],con,odds,True))
+        else: # autoMark == 3
+            labelLambda = lambda con,odds : ast[0].val.raw + " = " + str(doEval(ast[0],con,odds,True)) + "\n" + str(odds)
         conts = runMarkCommand(conts,labelLambda,timeout)
         return conts
     if ast.val == "select":
@@ -808,7 +810,9 @@ def runInternal(fileCont,args,toRunWhenGraphStarted=lambda:None):
     d = Data()
     c = Contexts()
     c += setVar((None,)*len(varLookup),varLookup["~inpCount~"],0),MD(Frac(1,1),"root")
-    if args.graphAutoMarkSimple:
+    if args.graphAutoMarkFull:
+        autoMark = 3
+    elif args.graphAutoMarkSimple:
         autoMark = 2
     elif args.graphAutoMark:
         autoMark = 1
@@ -894,7 +898,9 @@ def main():
     c = Contexts()
     c += setVar((None,)*len(varLookup),varLookup["~inpCount~"],0),MD(Frac(1,1),"root")
     if args.graph:
-        if args.graphAutoMarkSimple:
+        if args.graphAutoMarkFull:
+            autoMark = 3
+        elif args.graphAutoMarkSimple:
             autoMark = 2
         elif args.graphAutoMark:
             autoMark = 1

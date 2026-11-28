@@ -82,6 +82,7 @@ def parseArgs(argList,noFileNeeded=False):
     ParserGraphMarks = parser.add_argument_group("Graph marking options (manually customize with '! <expr>' command inside program)")
     ParserGraphMarks.add_argument('-graphAutoMark','-gm',action='store_true',help=showArg("Automatically put nodes after each 'select' or 'input'. Automatically enabled if there are no mark commands ('! <expr>') in the program.",argsGraph))
     ParserGraphMarks.add_argument('-graphAutoMarkSimple','-gms',action='store_true',help=showArg("Same as -graphAutoMark, but it leaves off the variable names from the label.",argsGraph))
+    ParserGraphMarks.add_argument('-graphAutoMarkFull','-gmf',action='store_true',help=showArg("Same as -graphAutoMark, but it adds the odds underneath as a fraction",argsGraph))
 
     ParserGraphDebug = parser.add_argument_group("Graph debug options")
     ParserGraphDebug.add_argument('-graphProgress','-gp','-gd',action='store_true',help=showArg("Show the steps of making the graph.",argsGraph))

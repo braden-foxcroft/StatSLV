@@ -41,12 +41,15 @@ def argsToSettings(args):
         sets.color_edges = 'leave black'
 
     sets.borders = not args.graphColorBorders and not args.graphVibrant
-    if args.graphAutoMarkSimple:
+    if args.graphAutoMarkFull:
+        sets.automark = 'full'
+    elif args.graphAutoMarkSimple:
         sets.automark = 'simple'
     elif args.graphAutoMark:
-        sets.automark = 'full'
+        sets.automark = 'normal'
     else:
         sets.automark = 'auto'
+    print(sets.automark)
 
     sets.no_discards = args.DebugNoDiscards
     sets.graph = True # Make a graph automatically
@@ -101,8 +104,10 @@ def settingsToArgs(sets,manualRun=False):
     args.graphColorBorders = not sets.borders 
     if sets.automark == 'simple':
         args.graphAutoMarkSimple = True
-    elif sets.automark == 'full':
+    elif sets.automark == 'normal':
         args.graphAutoMark = True
+    elif sets.automark == 'full':
+        args.graphAutoMarkFull = True
 
     args.DebugNoDiscards = sets.no_discards
 
@@ -175,7 +180,7 @@ class Settings:
         self.auto_refresh,_ = self._switch(
             'Auto-refresh',
             True,
-            "Automatically refresh the graph when the code changes.\nYou can manually refresh with the run button in the top-left corner of the graph."
+            "Automatically refresh the graph when the code changes.\nYou can manually refresh with the run button in the top-right corner of the code."
         )
 
         self.auto_refresh_timeout = self._number(
@@ -339,9 +344,9 @@ class Settings:
 
         self.automark = self._choice(
             'Auto-marking',
-            ['auto', 'full', 'simple'],
+            ['auto', 'full', 'normal', 'simple'],
             'auto',
-            tooltip="'marks' are how the interpreter decides which nodes should appear in the graph.\nUsing commands like:\n! a + b\nyou can manually configure the node labels and positions.\nAuto: if no '!' commands are included, auto-mark using 'full' mode.\nFull: after each line containing 'select', add a mark with the var name and value.\nSimple: after each line containing 'select', add a mark with the var value only."
+            tooltip="'marks' are how the interpreter decides which nodes should appear in the graph.\nUsing commands like:\n! a + b\nyou can manually configure the node labels and positions.\nAuto: if no '!' commands are included, auto-mark using 'normal' mode.\nFull: after each line containing 'select', add a mark with the var name, value, and odds.\nNormal: after each line containing 'select', add a mark with the var name and value.\nSimple: after each line containing 'select', add a mark with the var value only."
         )
 
         self._section('Misc')

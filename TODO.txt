@@ -7,3 +7,5 @@
 	- Use a text editor with syntax highlighting (maybe also custom-colored chars for error messages)
 		- Errors may need to provide location in numerical form.
 	- data validation and safety for timeout times.
+	- Make it possible to print on the web version.
+
