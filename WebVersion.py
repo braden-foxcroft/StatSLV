@@ -6,13 +6,19 @@
 
 import sys
 import argumentHandling
+from parser import ExitException
 # Argument handling at the top. This way, the '-h' flag runs faster.
 args,fileS = argumentHandling.parseArgs(sys.argv[1:],True)
 args.printn = True # Block print statements.
 args.graph = True # make graph.
 
 import graph
-graph.doImports() # Make sure that graphviz works. Exit otherwise.
+
+try:
+    graph.doImports() # Make sure that graphviz works. Exit otherwise.
+except ExitException as e:
+    print(e)
+    exit(1)
 
 try:
     from nicegui import ui

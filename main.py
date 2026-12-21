@@ -797,7 +797,12 @@ def runInternal(fileCont,args,toRunWhenGraphStarted=lambda:None):
     # No discards. This is used for configuring the AST
     nd = args.DebugNoDiscards
 
-    graph.doImports()
+    try:
+        graph.doImports()
+    except ExitException as e:
+        print(e)
+        exit(1)
+    
     graph.Node.nextFree = 0
 
     Color.doColor = False # No color for outputs
